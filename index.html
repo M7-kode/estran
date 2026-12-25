@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Estran, quarante ans de côtes vues du ciel</title>
+<meta name="description" content="Choisis une côte dans le monde et regarde la mer avancer ou reculer depuis 1984, avec les satellites Landsat de la NASA et de l’USGS.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F4EBCF">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" href="./">Estran</a><p>Quarante ans de côtes, vues du ciel.</p></header>
+<main>
+  <div class="chart"><div class="neat" id="neat"><canvas id="map" width="1000" height="1000" role="img"></canvas><input type="range" id="cut" min="0" max="1000" value="500" aria-label="Rideau entre avant et après" hidden><p id="wait" role="status"></p><p class="scale" id="scale"></p></div></div>
+  <div class="side">
+    <h1 id="name">…</h1>
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="time"><button type="button" id="play" aria-label="Lancer le film"></button><output id="year" for="t"></output><input type="range" id="t" min="0" max="0" value="0" step="1" aria-label="Année"><div class="ticks" id="ticks" aria-hidden="true"></div></div>
+    <div class="modes" role="group" aria-label="Affichage"><button type="button" data-mode="photo" aria-pressed="true">Photo</button><button type="button" data-mode="rideau" aria-pressed="false">Avant / après</button><button type="button" data-mode="carte" aria-pressed="false">Carte</button></div>
+    <ul class="legend" id="legend"></ul>
+    <p class="why" id="why"></p>
+    <div class="take"><button type="button" id="save">Enregistrer l’image</button><button type="button" id="share">Copier le lien</button><span id="take-r" role="status"></span></div>
+    <h2>Ailleurs dans le monde</h2>
+    <div class="places" id="places"></div>
+    <form id="find"><label for="q">Ou n’importe quelle côte</label><div><input id="q" autocomplete="off" placeholder="Ville, île, ou 43.5, 7.0"><button>Chercher</button></div><ul id="found"></ul><p id="find-r" role="status"></p></form>
+  </div>
+</main>
+<footer><details><summary>Comment c’est mesuré, et ce que ça ne voit pas</summary>
+<p>Chaque image vient des satellites Landsat 4 à 9 (NASA et USGS), sans nuage ou presque, choisie parmi les mieux placées au sol. L’eau absorbe l’infrarouge, la terre le renvoie : c’est ainsi que chaque pixel est classé.</p>
+<p>Une surface ne compte comme gagnée ou perdue que si elle bascule une fois et reste ainsi sur toute la série d’images. Ce qui va et vient, comme une vasière à marée basse, est mis de côté. Les nuages sont effacés de la mesure. Seule compte l’eau reliée à la mer ou au lac principal : les bassins et les piscines sont écartés, mais un canal relié à la mer compte.</p>
+<p>Au-delà de 35° de latitude, les images d’hiver sont écartées, car la neige et la glace ressemblent à de l’eau.</p>
+<p>Les surfaces sont des ordres de grandeur. Dans un marais, la limite entre terre et eau est floue : en Louisiane, le résultat est passé de 50 à 35 km² selon le réglage. Contrôle fait à Rotterdam : 15 km² mesurés, pour 20 km² annoncés par le port, bassins compris.</p>
+<p>Un pixel couvre au moins 30 mètres. Un recul de quelques dizaines de mètres reste invisible ici, et sur une côte plate à forte marée, une partie du changement peut venir de l’heure du passage. Ce n’est pas un document pour naviguer, construire ou assurer.</p>
+<p>Images : Landsat Collection 2, USGS et NASA, servies par <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2">Microsoft Planetary Computer</a>. Lieux : <a href="https://open-meteo.com/en/docs/geocoding-api">Open-Meteo</a>, GeoNames.</p></details></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

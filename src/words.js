@@ -1,0 +1,10 @@
+// La mesure, dite simplement.
+const FIELD = 0.00714; // un terrain de football, 105 × 68 m, en km²
+const fr = (x, d = 0) => x.toLocaleString('fr-FR', { maximumFractionDigits: d }), two = (x) => +x.toPrecision(2), area = (x) => (x >= 10 ? `${fr(two(x))}\u00a0km²` : x >= 1 ? `${fr(x, 1)}\u00a0km²` : `${fr(x * 100)}\u00a0hectares`);
+const PARIS = 105; // km²
+/** Les petites surfaces en terrains de football, les grandes en villes de Paris. */
+export const fields = (x) => { if (x > 200) return `${fr(two(x / PARIS))} fois Paris`; const n = x / FIELD, r = n < 100 ? Math.round(n / 5) * 5 : n < 1000 ? Math.round(n / 50) * 50 : Math.round(n / 500) * 500; return `${fr(r)} terrains de football`; };
+/** Moins de 0,2 % du cadre : on ne sait pas distinguer un vrai changement d'une marée. */
+/** Trop de va-et-vient par rapport au changement (plus de 70 %) : on ne conclut pas. Seuil réglé sur la vasière de Holderness. */
+export const unsure = ({ lost, won, tide = 0 }, km) => tide > Math.max(lost, won) * 0.7 && tide > km * km * 0.002;
+export function words({ lost, won, tide = 0, late = 0, from, to, km }) { const floor = km * km * 0.002, big = Math.max(lost, won); if (unsure({ lost, won, tide }, km)) return `Ici, je ne peux pas trancher. L’eau va et vient d’une image à l’autre sur <b>${area(tide)}</b> : marée, saison ou lagune.`; if (big < floor) return `Entre ${from} et ${to}, rien de net à cette échelle. Un recul de quelques dizaines de mètres reste invisible d’ici.`; const first = lost >= won ? `l’eau a pris <b>${area(lost)}</b>` : `la terre a gagné <b class="won">${area(won)}</b>`, small = Math.min(lost, won), more = small < Math.max(floor, big * 0.05) ? '' : lost >= won ? ` Ailleurs sur la carte, ${area(won)} sont sortis de l’eau.` : ` Ailleurs sur la carte, ${area(lost)} sont devenus de l’eau.`; return `Entre ${from} et ${to}, ${first} ici. C’est environ ${fields(big)}.${more}${won > lost && late > big * 0.2 ? ` La dernière image en montre ${area(late)} de plus, à confirmer.` : ''}${tide > big / 2 && tide > floor ? ` À prendre avec prudence : l’eau va et vient sur ${area(tide)}.` : ''}`; }

@@ -1,0 +1,3 @@
+// Dresse data/index.json à partir des lieux préparés, dans l'ordre de l'accueil.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'; const D = new URL('../data/', import.meta.url), ORDER = ['aral', 'dubai', 'rosette', 'saemangeum', 'louisiane', 'ourmia', 'rotterdam'];
+const L = ORDER.filter((id) => existsSync(new URL(`${id}/place.json`, D))).map((id) => { const { name, lat, lon, km } = JSON.parse(readFileSync(new URL(`${id}/place.json`, D))); return { id, name, lat, lon, km }; }); writeFileSync(new URL('index.json', D), JSON.stringify(L)); console.log(L.map((x) => x.id).join(' '));
