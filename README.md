@@ -32,4 +32,6 @@ node tools/harvest.mjs dubai aral   # noms dans tools/harvest.mjs
 node tools/index.mjs
 ```
 
-Polices : Old Standard TT et Barlow Condensed, licence OFL (`polices/`).
+## Licence
+
+Code : MIT (`LICENSE`). Polices : Old Standard TT et Barlow Condensed, licence OFL (`polices/`). Images : Landsat, USGS et NASA.

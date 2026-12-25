@@ -1,1 +1,1 @@
-{ "name": "estran", "private": true, "type": "module", "scripts": { "build": "node tools/build.mjs", "start": "python3 -m http.server 8080", "test": "node --test test/*.test.js" } }
+{ "name": "estran", "private": true, "license": "MIT", "type": "module", "scripts": { "build": "node tools/build.mjs", "start": "python3 -m http.server 8080", "test": "node --test test/*.test.js" } }
